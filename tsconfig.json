@@ -1,20 +1,8 @@
 {
 	"extends": "astro/tsconfigs/strictest",
 	"include": [".astro/types.d.ts", "**/*"],
-	"exclude": ["dist"],
+	"exclude": ["dist", "coverage"],
 	"compilerOptions": {
-		"verbatimModuleSyntax": true,
-		"baseUrl": ".",
-		"paths": {
-			"@assets/*": ["src/assets/*"],
-			"@components/*": ["src/components/*"],
-			"@layouts/*": ["src/layouts/*"],
-			"@pages/*": ["src/pages/*"],
-			"@types": ["src/types.ts"]
-		},
-		"types": [
-			"./worker-configuration.d.ts",
-			"node"
-		]
+		"types": ["node"]
 	}
 }
