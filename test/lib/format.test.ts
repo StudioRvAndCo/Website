@@ -29,9 +29,9 @@ describe("dates", () => {
 	it.each([
 		["2025-05-02", undefined, "2 mai 2025"],
 		["2025-05-02", "2025-05-02", "2 mai 2025"],
-		["2025-05-02", "2025-05-30", "2 au 30 mai 2025"],
-		["2019-11-23", "2020-01-11", "23 nov. 2019 au 11 janv. 2020"],
-		["2025-05-02", "2025-06-02", "2 mai 2025 au 2 juin 2025"]
+		["2025-05-02", "2025-05-30", "du 2 au 30 mai 2025"],
+		["2019-11-23", "2020-01-11", "du 23 nov. 2019 au 11 janv. 2020"],
+		["2025-05-02", "2025-06-02", "du 2 mai 2025 au 2 juin 2025"]
 	])("écrit la période du %s au %s", (debut, fin, attendu) => {
 		expect(simple(formaterPeriode(debut, fin, "fr"))).toBe(attendu)
 	})

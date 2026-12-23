@@ -103,8 +103,8 @@ describe("textes d'une vidéo", () => {
 })
 
 describe("ordre", () => {
-	const liste = [production("b", { ordre: 2, debut: "2019-01-01" }), production("a", { ordre: 1, debut: "2025-01-01" })]
-	it("trie le catalogue et la chronologie", () => {
+	const liste = [production("a", { ordre: 1, debut: "2019-01-01" }), production("b", { ordre: 2, debut: "2025-01-01" })]
+	it("trie le catalogue par ordre choisi et la chronologie de la plus récente à la plus ancienne", () => {
 		expect(liste.toSorted(parOrdre).map(p => p.id)).toEqual(["a", "b"])
 		expect(liste.toSorted(parDate).map(p => p.id)).toEqual(["b", "a"])
 	})

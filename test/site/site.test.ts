@@ -145,6 +145,12 @@ describe("contenu", () => {
 		expect(texte("mentions-legales/")).toContain("[adresse à compléter]")
 	})
 
+	it("commence la chronologie par la production la plus récente", () => {
+		const annees = [...page("chronologie/").querySelectorAll("main h2")].map(titre => titre.textContent)
+		expect(annees.length).toBeGreaterThan(1)
+		expect(annees).toEqual(annees.toSorted().reverse())
+	})
+
 	it("présente les huit productions au catalogue et sur la chronologie", () => {
 		expect(page("catalogue/").querySelectorAll("[data-categorie]")).toHaveLength(8)
 		expect(new Set([...page("chronologie/").querySelectorAll("main a")].map(lien => lien.getAttribute("href"))).size).toBe(8)

@@ -19,7 +19,8 @@ export const lienLecture = (id: string, video: string) => `/productions/${id}/re
 export const lienYoutube = (video: Video) => `https://www.youtube.com/watch?v=${video.youtube}`
 
 export const parOrdre = (a: Production, b: Production) => a.data.ordre - b.data.ordre
-export const parDate = (a: Production, b: Production) => a.data.debut.localeCompare(b.data.debut)
+/** De la plus récente à la plus ancienne */
+export const parDate = (a: Production, b: Production) => b.data.debut.localeCompare(a.data.debut)
 
 /** Vidéo ouverte par le bouton principal : le premier épisode, le film, la dernière émission… */
 export function videoPrincipale(donnees: Donnees): Video {
