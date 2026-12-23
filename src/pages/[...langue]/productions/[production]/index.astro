@@ -1,0 +1,177 @@
+---
+import { getCollection, getEntries } from "astro:content"
+import { getImage } from "astro:assets"
+import Carte from "../../../../components/Carte.astro"
+import Fiche from "../../../../components/Fiche.astro"
+import Hero from "../../../../components/Hero.astro"
+import Icone from "../../../../components/Icone.astro"
+import LogoTitre from "../../../../components/LogoTitre.astro"
+import Photo from "../../../../components/Photo.astro"
+import Programme from "../../../../components/Programme.astro"
+import Section from "../../../../components/Section.astro"
+import Vignette from "../../../../components/Vignette.astro"
+import Base from "../../../../layouts/Base.astro"
+import { pourChaqueLangue } from "../../../../lib/chemins.ts"
+import { formaterPeriode } from "../../../../lib/format.ts"
+import {
+	actionPrincipale,
+	ambiance,
+	dureeVideo,
+	lienFiche,
+	lienLecture,
+	sousTitreComplet,
+	titreListe,
+	videoPrincipale,
+	videosDeType
+} from "../../../../lib/productions.ts"
+import * as seo from "../../../../lib/seo.ts"
+import { textes } from "../../../../lib/textes.ts"
+
+export async function getStaticPaths() {
+	return pourChaqueLangue(await getCollection("productions"), ({ id }) => ({ production: id }))
+}
+
+const { langue, element: production } = Astro.props
+const { id, data } = production
+const textesSite = textes(langue)
+const t = textesSite.production
+const titre = data.titre[langue]
+
+const episodes = videosDeType(data, "episode")
+const programme = videosDeType(data, "morceau", "emission")
+const extraits = videosDeType(data, "bande-annonce", "teaser")
+const bandeAnnonce = extraits.find(video => video.type === "bande-annonce")
+const suggestions = await getEntries(data.aDecouvrir)
+
+const lignes = [
+	...data.fiche.map(({ libelle, valeur, lien }) => ({ libelle: libelle[langue], valeur: valeur[langue], lien })),
+	{ libelle: data.categorie === "live" ? t.date : t.dateSortie, valeur: formaterPeriode(data.debut, data.fin, langue) }
+]
+
+const site = Astro.site!
+const image = await getImage({ src: data.affiche.image, width: 1200, height: 630, fit: "cover", format: "jpg", quality: 80 })
+const donnees = [
+	seo.production(site, id, data, langue, new URL(image.src, site).href),
+	seo.filAriane(site, [
+		[textesSite.site.nom, "/"],
+		[textesSite.catalogue.titre, "/catalogue/"],
+		[titre, lienFiche(id)]
+	])
+]
+---
+
+<Base
+	{langue}
+	titre={titre}
+	description={`${data.format[langue]}. ${data.resume[langue]}`}
+	image={data.affiche.image}
+	type={data.categorie === "courts" ? "video.movie" : "website"}
+	style={`${ambiance(data)};--halo-x:80%;--halo-y:10%`}
+	{donnees}
+>
+	<Hero image={data.hero.image} alt={data.hero.alt[langue]} position={data.hero.position} positionMobile={data.hero.positionMobile}>
+		<LogoTitre donnees={data} {langue} />
+		<p class="infos">{sousTitreComplet(data, langue)}</p>
+		<p>{data.resume[langue]}</p>
+		<div class="boutons">
+			<a class="bouton" href={lienLecture(id, videoPrincipale(data).id)}><Icone />{actionPrincipale(data, langue)}</a>
+			{bandeAnnonce && <a class="bouton contour" href={lienLecture(id, bandeAnnonce.id)}>{t.bandeAnnonce}</a>}
+			{data.lien && <a class="bouton contour" href={data.lien.url}>{data.lien.texte[langue]}</a>}
+		</div>
+	</Hero>
+
+	{
+		episodes.length > 0 && (
+			<Section titre={t.episodes} immobile>
+				<div class="grille episodes">
+					{episodes.map(video => (
+						<Vignette
+							titre={titreListe(video, langue)}
+							detail={dureeVideo(video, data, true)}
+							image={video.image}
+							lien={lienLecture(id, video.id)}
+							sizes="(width < 800px) 45vw, (width < 1100px) 30vw, 264px"
+						/>
+					))}
+				</div>
+			</Section>
+		)
+	}
+
+	{
+		programme.length > 0 && (
+			<Section titre={programme[0]?.type === "morceau" ? t.programme : t.emissions} immobile>
+				<Programme {production} videos={programme} {langue} />
+			</Section>
+		)
+	}
+
+	{
+		data.distinctions.length > 0 && (
+			<Section titre={t.distinctions} immobile>
+				<Fiche lignes={data.distinctions.map(({ libelle, valeur }) => ({ libelle: libelle[langue], valeur: valeur[langue] }))} />
+			</Section>
+		)
+	}
+
+	{
+		data.images.length > 0 && (
+			<Section titre={t.images}>
+				<div class="grille large images">
+					{data.images.map(({ image, alt }) => (
+						<div class="cadre">
+							<Photo image={image} alt={alt[langue]} largeurs={[480, 760, 1000]} sizes="(width < 1000px) 90vw, 690px" />
+						</div>
+					))}
+				</div>
+			</Section>
+		)
+	}
+
+	{
+		(extraits.length > 0 || data.bonus.length > 0) && (
+			<Section titre={t.bonus} id="bonus">
+				<div class="grille bonus glisse">
+					{extraits.map(video => (
+						<Vignette
+							titre={titreListe(video, langue)}
+							detail={dureeVideo(video, data, true)}
+							image={video.image ?? data.affiche.image}
+							lien={lienLecture(id, video.id)}
+							sizes="(width < 800px) 250px, (width < 1240px) 45vw, 453px"
+						/>
+					))}
+					{data.bonus.map(({ titre, detail, image, emplacement }) => (
+						<Vignette
+							titre={titre[langue]}
+							detail={detail?.[langue]}
+							image={image}
+							emplacement={emplacement?.[langue]}
+							sizes="(width < 800px) 250px, (width < 1240px) 45vw, 453px"
+						/>
+					))}
+				</div>
+			</Section>
+		)
+	}
+
+	<Section titre={t.fiche}>
+		<Fiche {lignes} />
+	</Section>
+
+	<Section titre={t.aDecouvrir} lien={{ texte: t.toutLeCatalogue, url: "/catalogue/" }}>
+		<div class="grille glisse">
+			{suggestions.map(suggestion => <Carte production={suggestion} {langue} />)}
+		</div>
+	</Section>
+</Base>
+
+<style>
+	.images {
+		gap: 20px;
+	}
+
+	.images .cadre {
+		--ratio: 2 / 1;
+	}
+</style>

@@ -1,0 +1,272 @@
+---
+import { getCollection } from "astro:content"
+import Photo from "../../components/Photo.astro"
+import Base from "../../layouts/Base.astro"
+import { cheminsLangues, type PropsLangue } from "../../lib/chemins.ts"
+import { formaterPeriode } from "../../lib/format.ts"
+import { creerEchelle } from "../../lib/frise.ts"
+import { lienFiche, parDate } from "../../lib/productions.ts"
+import { filAriane } from "../../lib/seo.ts"
+import { textes } from "../../lib/textes.ts"
+
+export const getStaticPaths = cheminsLangues
+type Props = PropsLangue
+
+const { langue } = Astro.props
+const t = textes(langue)
+const productions = (await getCollection("productions")).sort(parDate)
+const annees = productions.flatMap(({ data }) => [data.debut, data.fin ?? data.debut]).map(jour => Number(jour.slice(0, 4)))
+const echelle = creerEchelle(Math.min(...annees), Math.max(...annees))
+
+const lignes = productions.map(({ id, data }, i) => {
+	const { gauche, largeur } = echelle.placer(data.debut, data.fin)
+	const fin = largeur ? gauche + largeur : gauche + 1.2
+	return {
+		id,
+		data,
+		periode: formaterPeriode(data.debut, data.fin, langue),
+		gauche,
+		largeur,
+		// Près du bord droit, la date passe à gauche de la barre
+		etiquette: fin > 75 ? `right:${(100 - gauche + 1.6).toFixed(2)}%` : `left:${(fin + 1.4).toFixed(2)}%`,
+		// Sur mobile, la première production d'une année porte son titre
+		annee: data.debut.slice(0, 4) !== productions[i - 1]?.data.debut.slice(0, 4) ? data.debut.slice(0, 4) : undefined
+	}
+})
+---
+
+<Base
+	{langue}
+	titre={t.chronologie.titre}
+	description={t.chronologie.texte}
+	donnees={[filAriane(Astro.site!, [[t.site.nom, "/"], [t.chronologie.titre, "/chronologie/"]])]}
+>
+	<header class="titre-page">
+		<div>
+			<h1>{t.chronologie.titre}</h1>
+			<p class="discret">{t.chronologie.texte}</p>
+		</div>
+	</header>
+	<div class="defilement" role="group" aria-label={t.chronologie.frise} tabindex="0">
+		<div class="frise">
+			<div class="annees" aria-hidden="true">
+				{echelle.annees.map(({ annee, gauche }) => <span style={`left:${gauche}%`}>{annee}</span>)}
+			</div>
+			<ol>
+				{
+					lignes.map(({ id, data, periode, gauche, largeur, etiquette, annee }, i) => (
+						<li>
+							{annee && <h2>{annee}</h2>}
+							<a class="ligne" href={lienFiche(id)} data-carte>
+								<span class:list={["cadre", { entiere: data.affiche.entiere }]} style={`--position:${data.affiche.position}`}>
+									<Photo image={data.affiche.image} alt="" largeurs={[128, 256, 384]} sizes="128px" prioritaire={i < 4} />
+								</span>
+								<span class="nom">
+									<strong>{data.titre[langue]}</strong>
+									<span class="discret">
+										{data.format[langue]}
+										<span class="periode">, {periode}</span>
+									</span>
+								</span>
+								<span class="temps" style={`--retard:${i * 60}ms`}>
+									<span class:list={["marque", { point: !largeur }]} style={largeur ? `left:${gauche}%;width:${largeur.toFixed(2)}%` : `left:${gauche}%`} />
+									<span class="etiquette" style={etiquette}>{periode}</span>
+								</span>
+							</a>
+						</li>
+					))
+				}
+			</ol>
+		</div>
+	</div>
+</Base>
+
+<style>
+	.titre-page > div {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+	}
+
+	.defilement {
+		margin: 0 var(--marge) 112px;
+		overflow-x: auto;
+	}
+
+	.frise {
+		--noms: 392px;
+		position: relative;
+		min-width: 980px;
+	}
+
+	.annees {
+		position: absolute;
+		inset: 0 0 0 var(--noms);
+	}
+
+	.annees span {
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		padding-left: 8px;
+		border-left: 1px solid rgb(244 241 238 / 0.13);
+		color: var(--secondaire);
+		font-size: 16px;
+	}
+
+	ol {
+		position: relative;
+		padding-top: 44px;
+	}
+
+	h2,
+	.periode {
+		display: none;
+	}
+
+	.ligne {
+		display: flex;
+		align-items: center;
+		padding: 10px 0;
+		text-decoration: none;
+	}
+
+	.ligne:hover {
+		color: inherit;
+	}
+
+	.ligne:focus-visible {
+		outline-offset: -3px;
+	}
+
+	.cadre {
+		flex: none;
+		width: 120px;
+		border-radius: 5px;
+	}
+
+	.nom {
+		flex: none;
+		display: flex;
+		flex-direction: column;
+		width: calc(var(--noms) - 120px);
+		padding: 0 20px 0 16px;
+		line-height: 1.3;
+	}
+
+	.nom .discret {
+		font-size: 16px;
+		line-height: 1.55;
+	}
+
+	.temps {
+		position: relative;
+		flex: 1;
+		height: 68px;
+	}
+
+	.marque {
+		position: absolute;
+		top: 50%;
+		height: 10px;
+		margin-top: -5px;
+		border-radius: 5px;
+		background: var(--rouge-vif);
+	}
+
+	.marque.point {
+		width: 12px;
+		height: 12px;
+		margin: -6px 0 0 -6px;
+		border-radius: 50%;
+	}
+
+	.etiquette {
+		position: absolute;
+		top: 50%;
+		padding: 2px 6px;
+		border-radius: 4px;
+		background: rgb(29 28 28 / 0.82);
+		font-size: 16px;
+		white-space: nowrap;
+		transform: translateY(-50%);
+	}
+
+	@media (width >= 800px) and (prefers-reduced-motion: no-preference) {
+		.marque {
+			animation: tracer 0.6s var(--retard) var(--sortie) both;
+			transform-origin: left;
+		}
+
+		.marque.point {
+			transform-origin: center;
+		}
+	}
+
+	@keyframes tracer {
+		from {
+			transform: scaleX(0);
+		}
+	}
+
+	/* Sur mobile, la frise devient une liste par année */
+	@media (width < 800px) {
+		.defilement {
+			margin: 0 20px 64px;
+			overflow: visible;
+		}
+
+		.frise {
+			min-width: 0;
+		}
+
+		.annees,
+		.temps {
+			display: none;
+		}
+
+		ol {
+			display: flex;
+			flex-direction: column;
+			gap: 14px;
+			padding: 0;
+		}
+
+		h2 {
+			display: block;
+			margin: 30px 0 14px;
+		}
+
+		li:first-child h2 {
+			margin-top: 0;
+		}
+
+		.periode {
+			display: inline;
+		}
+
+		.ligne {
+			gap: 14px;
+			padding: 0;
+		}
+
+		.ligne:focus-visible {
+			outline-offset: 3px;
+		}
+
+		.cadre {
+			width: 128px;
+		}
+
+		.nom {
+			flex: 1;
+			width: auto;
+			min-width: 0;
+			padding: 0;
+		}
+
+		.nom .discret {
+			line-height: 1.4;
+		}
+	}
+</style>

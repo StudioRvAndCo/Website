@@ -1,0 +1,19 @@
+---
+/** Liste de termes et de valeurs : fiche technique, distinctions, chiffres */
+interface Props {
+	lignes: { libelle: string; valeur: string; lien?: string | undefined }[]
+}
+const { lignes } = Astro.props
+---
+
+<dl class="details">
+	{
+		lignes.map(({ libelle, valeur, lien }) => (
+			<div>
+				<dt>{libelle}</dt>
+				<dd>{lien ? <a href={lien}>{valeur}</a> : valeur}</dd>
+			</div>
+		))
+	}
+	<slot />
+</dl>

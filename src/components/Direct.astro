@@ -1,0 +1,24 @@
+---
+import { lienReseau } from "../data/reseaux.ts"
+import type { Langue } from "../lib/langue.ts"
+import { textes } from "../lib/textes.ts"
+
+/** Alerte affichée par src/scripts/direct.ts quand la chaîne Twitch est en direct */
+interface Props {
+	langue: Langue
+}
+const t = textes(Astro.props.langue).direct
+---
+
+<div role="status">
+	<div class="direct" data-direct hidden>
+		<a href={lienReseau("Twitch")}>
+			<strong>{t.titre}</strong>
+			<span class="direct-titre" data-direct-titre></span>
+			<span class="masque">{t.voir}</span>
+		</a>
+		<button type="button" aria-label={t.fermer}>
+			<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 2l12 12M14 2L2 14"></path></svg>
+		</button>
+	</div>
+</div>

@@ -1,0 +1,103 @@
+---
+import { getCollection } from "astro:content"
+import Carte from "../../components/Carte.astro"
+import Base from "../../layouts/Base.astro"
+import { cheminsLangues, type PropsLangue } from "../../lib/chemins.ts"
+import { parOrdre } from "../../lib/productions.ts"
+import { filAriane } from "../../lib/seo.ts"
+import { textes } from "../../lib/textes.ts"
+
+export const getStaticPaths = cheminsLangues
+type Props = PropsLangue
+
+const { langue } = Astro.props
+const t = textes(langue)
+const productions = (await getCollection("productions")).sort(parOrdre)
+const filtres = [
+	{ id: "tout", nom: t.catalogue.tout },
+	{ id: "series", nom: t.catalogue.series },
+	{ id: "courts", nom: t.catalogue.courts },
+	{ id: "live", nom: t.catalogue.live }
+]
+---
+
+<Base
+	{langue}
+	titre={t.catalogue.titre}
+	description={t.catalogue.description}
+	donnees={[filAriane(Astro.site!, [[t.site.nom, "/"], [t.catalogue.titre, "/catalogue/"]])]}
+>
+	<header class="titre-page">
+		<h1>{t.catalogue.titre}</h1>
+		<div class="filtres" role="group" aria-label={t.catalogue.filtrer}>
+			{
+				filtres.map(({ id, nom }) => (
+					<button type="button" data-filtre={id} aria-pressed={id === "tout" ? "true" : "false"}>
+						{nom}
+					</button>
+				))
+			}
+		</div>
+		<p class="masque" role="status" data-annonce data-un={t.catalogue.affichee} data-plusieurs={t.catalogue.affichees}></p>
+	</header>
+	<div class="grille catalogue">
+		{
+			productions.map(production => (
+				<div class="case" data-categorie={production.data.categorie}>
+					<Carte {production} {langue} resume sizes="(width < 800px) 150px, (width < 1240px) 45vw, 451px" />
+				</div>
+			))
+		}
+	</div>
+</Base>
+
+<script>
+	import { installerFiltre } from "../../scripts/filtre.ts"
+	installerFiltre(document, !matchMedia("(prefers-reduced-motion: reduce)").matches)
+</script>
+
+<style>
+	.filtres {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+	}
+
+	.filtres button {
+		flex: none;
+		min-height: 44px;
+		padding: 0 16px;
+		border-radius: var(--rayon);
+		background: rgb(255 255 255 / 0.07);
+		font-weight: 500;
+		font-size: 16px;
+		white-space: nowrap;
+		transition:
+			background-color 0.2s,
+			color 0.2s;
+	}
+
+	.filtres button:hover {
+		background: rgb(255 255 255 / 0.14);
+	}
+
+	.filtres button[aria-pressed="true"] {
+		background: var(--clair);
+		color: var(--encre);
+	}
+
+	.case[hidden] {
+		display: none;
+	}
+
+	@media (width < 800px) {
+		.filtres {
+			flex-wrap: nowrap;
+			width: calc(100% + 40px);
+			margin: 0 -20px;
+			padding: 4px 20px;
+			overflow-x: auto;
+			scrollbar-width: none;
+		}
+	}
+</style>

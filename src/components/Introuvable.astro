@@ -1,0 +1,31 @@
+---
+import Base from "../layouts/Base.astro"
+import type { Langue } from "../lib/langue.ts"
+import { textes } from "../lib/textes.ts"
+
+interface Props {
+	langue: Langue
+}
+const { langue } = Astro.props
+const t = textes(langue)
+---
+
+<Base {langue} titre={t.erreur.titre} description={t.erreur.texte} cachee>
+	<div class="introuvable">
+		<h1>{t.erreur.titre}</h1>
+		<p>{t.erreur.texte}</p>
+		<div class="boutons">
+			<a class="bouton rouge" href="/">{t.erreur.accueil}</a>
+			<a class="bouton contour" href="/catalogue/">{t.production.toutLeCatalogue}</a>
+		</div>
+	</div>
+</Base>
+
+<style>
+	.introuvable {
+		display: flex;
+		flex-direction: column;
+		gap: 18px;
+		padding: 96px var(--marge) 128px;
+	}
+</style>

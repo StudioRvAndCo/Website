@@ -1,0 +1,185 @@
+---
+import type { ImageMetadata } from "astro"
+import { Font, Image, getImage } from "astro:assets"
+import logo from "../assets/images/logo.png"
+import imageParDefaut from "../content/productions/soleil-de-plomb/affiche.jpg"
+import Direct from "../components/Direct.astro"
+import { RESEAUX } from "../data/reseaux.ts"
+import { sansPrefixe, type Langue } from "../lib/langue.ts"
+import { association, enJsonLd } from "../lib/seo.ts"
+import { textes } from "../lib/textes.ts"
+import scriptTransitions from "../scripts/transitions.js?raw"
+import "../styles/global.css"
+
+interface Props {
+	langue: Langue
+	/** Titre de l'onglet, complété par le nom du site */
+	titre: string
+	/** Le titre est complet : ne pas ajouter le nom du site */
+	titreSeul?: boolean
+	description: string
+	/** Image affichée quand la page est partagée */
+	image?: ImageMetadata
+	type?: "website" | "video.movie" | "video.other"
+	/** Couleurs de la production, ou position du halo */
+	style?: string
+	/** Données structurées propres à la page */
+	donnees?: Record<string, unknown>[]
+	/** Page à ne pas proposer dans les moteurs de recherche */
+	cachee?: boolean
+}
+
+const {
+	langue,
+	titre,
+	titreSeul = false,
+	description,
+	image = imageParDefaut,
+	type = "website",
+	style,
+	donnees = [],
+	cachee = false
+} = Astro.props
+
+const t = textes(langue)
+const site = Astro.site ?? new URL("https://rvandco.fr")
+const chemin = cachee ? "/" : sansPrefixe(Astro.url.pathname)
+const canonique = new URL(chemin, site).href
+const titreComplet = titreSeul ? titre : `${titre} | ${t.site.nom}`
+
+const partage = await getImage({ src: image, width: 1200, height: 630, fit: "cover", format: "jpg", quality: 80 })
+const adresse = (src: string) => new URL(src, site).href
+
+const menu = [
+	{ texte: t.menu.catalogue, url: "/catalogue/" },
+	{ texte: t.menu.chronologie, url: "/chronologie/" },
+	{ texte: t.menu.association, url: "/association/" },
+	{ texte: t.menu.contact, url: "/contact/" }
+]
+const langues: { code: Langue; nom: string }[] = [
+	{ code: "fr", nom: "français" },
+	{ code: "en", nom: "English" }
+]
+
+/** Commentaires et retraits retirés : ce script est dans toutes les pages */
+const transitions = scriptTransitions.replace(/^\s*(\/\*|\*|\/\/).*$/gm, "").replace(/^\s+/gm, "")
+/** Le visiteur ouvre une page après l'autre : la suivante est demandée dès le survol du lien */
+const prechargement = JSON.stringify({ prefetch: [{ where: { href_matches: "/*" }, eagerness: "moderate" }] })
+---
+
+<!doctype html>
+<html lang={langue}>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{titreComplet}</title>
+		<meta name="description" content={description} />
+		{cachee ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonique} />}
+		<script is:inline set:html={transitions} />
+		<Font cssVariable="--police" preload />
+		<meta name="theme-color" content="#181717" />
+		<link rel="icon" href="/favicon/favicon.ico" sizes="32x32" />
+		<link rel="icon" type="image/png" href="/favicon/android-chrome-192x192.png" sizes="192x192" />
+		<link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png" />
+		<link rel="manifest" href="/favicon/site.webmanifest" />
+		<meta property="og:site_name" content={t.site.nom} />
+		<meta property="og:type" content={type} />
+		<meta property="og:locale" content={langue === "fr" ? "fr_FR" : "en_GB"} />
+		<meta property="og:title" content={titre} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonique} />
+		<meta property="og:image" content={adresse(partage.src)} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<script
+			is:inline
+			type="application/ld+json"
+			set:html={enJsonLd([association(site, adresse("/favicon/android-chrome-512x512.png")), ...donnees])}
+		/>
+		<script is:inline type="speculationrules" set:html={prechargement} />
+		<noscript>
+			<style is:inline>
+				@media (width < 800px) {
+					.bouton-menu {
+						display: none;
+					}
+					.entete {
+						flex-wrap: wrap;
+					}
+					.entete .menu {
+						position: static;
+						display: flex;
+						flex-basis: 100%;
+						padding: 0;
+						background: none;
+						box-shadow: none;
+					}
+				}
+				.filtres {
+					display: none;
+				}
+			</style>
+		</noscript>
+	</head>
+	<body {style}>
+		<div class="page">
+			<a class="evitement" href="#contenu">{t.site.allerAuContenu}</a>
+			<nav class="entete" aria-label={t.site.navigation} data-entete>
+				<a class="logo" href="/" aria-label={t.site.accueil}>
+					<Image src={logo} alt="" width={168} format="webp" quality="max" loading="eager" />
+				</a>
+				<button class="bouton-menu" type="button" aria-label={t.site.menu} aria-expanded="false" aria-controls="menu" data-bouton-menu>
+					<svg aria-hidden="true" width="24" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="2">
+						<path d="M2 2h20"></path><path d="M2 10h20"></path><path d="M2 18h20"></path>
+					</svg>
+				</button>
+				<div class="menu" id="menu">
+					<ul>
+						{
+							menu.map(({ texte, url }) => (
+								<li>
+									<a href={url} aria-current={chemin === url ? "page" : undefined}>
+										{texte}
+									</a>
+								</li>
+							))
+						}
+					</ul>
+					<form class="langues" method="post" action="/langue" aria-label={t.site.langue}>
+						<input type="hidden" name="retour" value={chemin} />
+						{
+							langues.map(({ code, nom }) => (
+								<button name="langue" value={code} lang={code} aria-label={`${code.toUpperCase()}, ${nom}`} aria-current={code === langue ? "true" : undefined}>
+									{code.toUpperCase()}
+								</button>
+							))
+						}
+					</form>
+				</div>
+			</nav>
+			<main id="contenu" tabindex="-1">
+				<slot />
+			</main>
+			<footer class="pied">
+				<div>
+					<span>© {new Date().getFullYear()} {t.site.nom}</span>
+					<a href="/mentions-legales/" style="margin:0">{t.site.mentions}</a>
+				</div>
+				<ul aria-label={t.site.reseaux}>
+					{
+						RESEAUX.map(({ nom, url }) => (
+							<li>
+								<a href={url}>{nom}</a>
+							</li>
+						))
+					}
+				</ul>
+			</footer>
+		</div>
+		<Direct {langue} />
+		<script>
+			import "../scripts/site.ts"
+		</script>
+	</body>
+</html>

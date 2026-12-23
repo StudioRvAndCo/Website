@@ -1,0 +1,65 @@
+---
+import { EMAIL } from "../../data/reseaux.ts"
+import { SECTIONS } from "../../data/mentions.ts"
+import Base from "../../layouts/Base.astro"
+import { cheminsLangues, type PropsLangue } from "../../lib/chemins.ts"
+import { textes } from "../../lib/textes.ts"
+
+export const getStaticPaths = cheminsLangues
+type Props = PropsLangue
+
+const { langue } = Astro.props
+const t = textes(langue)
+const description = {
+	fr: "Éditeur, hébergeur, propriété intellectuelle et données personnelles du site de Studio Rv & Co.",
+	en: "Publisher, hosting, intellectual property and personal data for the Studio Rv & Co website."
+}
+---
+
+<Base {langue} titre={t.site.mentions} description={description[langue]}>
+	<header class="titre-page"><h1>{t.site.mentions}</h1></header>
+	<div class="sections">
+		{
+			SECTIONS.map(({ titre, paragraphes }) => (
+				<section>
+					<h2>{titre[langue]}</h2>
+					{paragraphes.map(paragraphe => {
+						const [avant = "", apres] = paragraphe[langue].split("{email}")
+						return (
+							<p>
+								{avant}
+								{apres !== undefined && <a href={`mailto:${EMAIL}`}>{EMAIL}</a>}
+								{apres}
+							</p>
+						)
+					})}
+				</section>
+			))
+		}
+	</div>
+</Base>
+
+<style>
+	.sections {
+		display: flex;
+		flex-direction: column;
+		gap: 36px;
+		padding: 0 var(--marge) 112px;
+	}
+
+	section {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+	}
+
+	p {
+		max-width: 70ch;
+	}
+
+	@media (width < 800px) {
+		.sections {
+			padding-bottom: 64px;
+		}
+	}
+</style>

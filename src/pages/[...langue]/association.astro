@@ -1,0 +1,162 @@
+---
+import { getCollection } from "astro:content"
+import Fiche from "../../components/Fiche.astro"
+import Hero from "../../components/Hero.astro"
+import Section from "../../components/Section.astro"
+import imageHero from "../../content/productions/un-ete-entre-amis/hero.jpg"
+import { ACTIVITES, MEMBRES, VUES_YOUTUBE } from "../../data/association.ts"
+import Base from "../../layouts/Base.astro"
+import { cheminsLangues, type PropsLangue } from "../../lib/chemins.ts"
+import { formaterNombre } from "../../lib/format.ts"
+import { filAriane } from "../../lib/seo.ts"
+import { textes } from "../../lib/textes.ts"
+
+export const getStaticPaths = cheminsLangues
+type Props = PropsLangue
+
+const { langue } = Astro.props
+const t = textes(langue)
+const productions = await getCollection("productions")
+const premiere = productions.map(({ data }) => data.debut.slice(0, 4)).sort()[0] ?? ""
+const chiffres = [
+	{ libelle: t.association.premiere, valeur: premiere },
+	{ libelle: t.association.nbMembres, valeur: String(MEMBRES.length) },
+	{ libelle: t.association.projets, valeur: String(productions.length) }
+]
+---
+
+<Base
+	{langue}
+	titre={t.association.titre}
+	description={t.association.texte}
+	image={imageHero}
+	style="--halo-x:96%;--halo-y:60%"
+	donnees={[filAriane(Astro.site!, [[t.site.nom, "/"], [t.association.titre, "/association/"]])]}
+>
+	<Hero image={imageHero} alt={t.association.altHero} position="70% 40%" positionMobile="40% center" hauteur={560} gris>
+		<h1>{t.association.titre}</h1>
+		<p class="chapeau">{t.association.texte}</p>
+	</Hero>
+
+	<Section titre={t.association.activites} immobile>
+		<div class="activites">
+			{
+				ACTIVITES.map(({ titre, texte }) => (
+					<div>
+						<h3>{titre[langue]}</h3>
+						<p class="discret">{texte[langue]}</p>
+					</div>
+				))
+			}
+		</div>
+	</Section>
+
+	<Section titre={t.association.chiffres}>
+		<Fiche lignes={chiffres}>
+			<div>
+				<dt>{t.association.vues}</dt>
+				<dd class="chiffre" data-chiffre="vues">{formaterNombre(VUES_YOUTUBE, langue)}</dd>
+			</div>
+			<div hidden>
+				<dt>{t.association.abonnes}</dt>
+				<dd class="chiffre" data-chiffre="abonnes"></dd>
+			</div>
+		</Fiche>
+	</Section>
+
+	<Section titre={t.association.membres}>
+		<p class="discret">{t.association.membresTexte}</p>
+		<ul class="membres">
+			{
+				MEMBRES.map(({ nom, role, lien }) => (
+					<li>
+						<span class="nom">{nom}</span>
+						{role && (lien ? <a class="discret" href={lien}>{role[langue]}</a> : <span class="discret">{role[langue]}</span>)}
+					</li>
+				))
+			}
+		</ul>
+	</Section>
+
+	<section class="section travailler">
+		<div>
+			<h2>{t.association.travailler}</h2>
+			<p class="discret">{t.association.travaillerTexte}</p>
+		</div>
+		<a class="bouton rouge" href="/contact/">{t.association.nousContacter}</a>
+	</section>
+</Base>
+
+<style>
+	.activites {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+		gap: 32px;
+	}
+
+	.activites > div {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+	}
+
+	.chiffre {
+		font-variant-numeric: tabular-nums;
+	}
+
+	.membres {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+		gap: 16px 24px;
+	}
+
+	.membres li {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	.membres .nom {
+		font-weight: 500;
+	}
+
+	.membres .discret {
+		font-size: 16px;
+	}
+
+	.membres a {
+		margin: -8px 0;
+		padding: 10px 0;
+	}
+
+	.travailler {
+		flex-direction: row;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px 40px;
+	}
+
+	.travailler > div {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+	}
+
+	@media (width >= 800px) {
+		.chapeau {
+			font-size: 18px;
+		}
+	}
+
+	@media (width < 800px) {
+		.activites {
+			grid-template-columns: 1fr;
+			gap: 20px;
+		}
+
+		.membres {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+</style>

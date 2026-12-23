@@ -1,0 +1,113 @@
+---
+import { formaterDate } from "../lib/format.ts"
+import type { Langue } from "../lib/langue.ts"
+import { dureeVideo, lienLecture, type Production, type Video } from "../lib/productions.ts"
+
+/** Morceaux d'un concert ou numéros d'une émission, sur deux colonnes */
+interface Props {
+	production: Production
+	videos: Video[]
+	langue: Langue
+}
+
+const { production, videos, langue } = Astro.props
+const moitie = Math.ceil(videos.length / 2)
+const colonnes = [videos.slice(0, moitie), videos.slice(moitie)]
+---
+
+<div class="programme">
+	{
+		colonnes.map((colonne, i) => (
+			<ol start={i * moitie + 1}>
+				{colonne.map(video => (
+					<li>
+						<a class="ligne" href={lienLecture(production.id, video.id)}>
+							{video.date ? (
+								<span class="repere date discret">{formaterDate(video.date, langue, true)}</span>
+							) : (
+								<span class="repere discret">{video.numero}</span>
+							)}
+							<span class="titre">
+								<strong>{video.titre[langue]}</strong>{video.artiste && <span class="discret">, {video.artiste}</span>}
+							</span>
+							<span class="duree discret">{dureeVideo(video, production.data)}</span>
+						</a>
+					</li>
+				))}
+			</ol>
+		))
+	}
+</div>
+
+<style>
+	.programme {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 64px;
+	}
+
+	ol {
+		flex: 1 1 420px;
+		min-width: 0;
+	}
+
+	.ligne {
+		display: flex;
+		align-items: baseline;
+		gap: 14px;
+		padding: 10px 0;
+		text-decoration: none;
+	}
+
+	.ligne:hover {
+		color: inherit;
+	}
+
+	.repere {
+		flex: none;
+		width: 22px;
+		font-size: 16px;
+	}
+
+	.repere.date {
+		width: 112px;
+	}
+
+	.titre {
+		flex: 1;
+		min-width: 0;
+	}
+
+	.titre strong {
+		font-weight: 500;
+	}
+
+	.duree {
+		flex: none;
+		font-size: 16px;
+	}
+
+	@media (width < 800px) {
+		ol {
+			flex-basis: 100%;
+		}
+
+		.ligne:has(.date) {
+			flex-wrap: wrap;
+			gap: 0 6px;
+		}
+
+		.ligne:has(.date) .titre {
+			flex-basis: 100%;
+			order: -1;
+		}
+
+		.repere.date {
+			width: auto;
+		}
+
+		.repere.date::after {
+			content: ",";
+		}
+	}
+</style>

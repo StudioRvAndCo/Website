@@ -1,0 +1,85 @@
+---
+import type { ImageMetadata } from "astro"
+import type { Langue } from "../lib/langue.ts"
+import { lienYoutube, type Video } from "../lib/productions.ts"
+import { textes } from "../lib/textes.ts"
+import Icone from "./Icone.astro"
+import Photo from "./Photo.astro"
+
+/** Image et bouton de lecture. YouTube n'est chargé qu'au clic : voir src/scripts/lecteur.ts */
+interface Props {
+	video: Video
+	image: ImageMetadata
+	titre: string
+	langue: Langue
+	position?: string | undefined
+}
+const { video, image, titre, langue, position } = Astro.props
+---
+
+<div class="lecteur" data-lecteur={video.youtube} data-titre={titre} style={position ? `--position:${position}` : undefined}>
+	<Photo {image} alt="" largeurs={[480, 800, 1280]} sizes="(width < 800px) 100vw, (width < 1100px) 90vw, 1027px" prioritaire affiche />
+	<a href={lienYoutube(video)} aria-label={textes(langue).lecture.lire(titre)}><span class="rond"><Icone taille={24} /></span></a>
+</div>
+
+<style>
+	.lecteur {
+		position: relative;
+		aspect-ratio: 16 / 9;
+		overflow: hidden;
+		border-radius: var(--rayon);
+		background: #000;
+	}
+
+	.lecteur :global(:is(img, iframe)) {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		border: 0;
+		object-fit: cover;
+		object-position: var(--position, center);
+	}
+
+	a {
+		position: absolute;
+		inset: 0;
+		display: grid;
+		place-items: center;
+	}
+
+	a:focus-visible {
+		outline-offset: -3px;
+	}
+
+	.rond {
+		display: grid;
+		place-items: center;
+		width: 80px;
+		height: 80px;
+		padding-left: 5px;
+		border-radius: 50%;
+		background: rgb(14 12 11 / 0.78);
+		color: #fff;
+		transition:
+			transform 0.25s var(--sortie),
+			background-color 0.25s;
+	}
+
+	a:hover .rond {
+		background: rgb(14 12 11 / 0.92);
+		transform: scale(1.08);
+	}
+
+	@media (width < 800px) {
+		.lecteur {
+			margin: 0 -20px;
+			border-radius: 0;
+		}
+
+		.rond {
+			width: 64px;
+			height: 64px;
+		}
+	}
+</style>

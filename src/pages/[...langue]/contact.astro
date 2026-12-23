@@ -1,0 +1,168 @@
+---
+import Hero from "../../components/Hero.astro"
+import imageHero from "../../assets/images/contact.jpg"
+import { EMAIL, RESEAUX } from "../../data/reseaux.ts"
+import Base from "../../layouts/Base.astro"
+import { cheminsLangues, type PropsLangue } from "../../lib/chemins.ts"
+import { filAriane } from "../../lib/seo.ts"
+import { textes } from "../../lib/textes.ts"
+
+export const getStaticPaths = cheminsLangues
+type Props = PropsLangue
+
+const { langue } = Astro.props
+const t = textes(langue).contact
+---
+
+<Base
+	{langue}
+	titre={t.titre}
+	description={t.texte}
+	donnees={[filAriane(Astro.site!, [[textes(langue).site.nom, "/"], [t.titre, "/contact/"]])]}
+>
+	<Hero image={imageHero} alt={t.altHero} position="50% 26%" positionMobile="50% 30%" hauteur={420} gris>
+		<h1>{t.titre}</h1>
+		<p>{t.texte}</p>
+	</Hero>
+	<div class="colonnes">
+		<section class="coordonnees">
+			<div>
+				<h2>{t.email}</h2>
+				<a class="email" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+			</div>
+			<div>
+				<h2>{textes(langue).site.reseaux}</h2>
+				<ul>
+					{RESEAUX.map(({ nom, url }) => <li><a href={url}>{nom}</a></li>)}
+				</ul>
+			</div>
+		</section>
+		<section class="message">
+			<h2>{t.envoyer}</h2>
+			{/* Sans script, le navigateur prépare lui-même l'e-mail à partir des champs subject et body */}
+			<form action={`mailto:${EMAIL}`} method="get" data-courriel={EMAIL} data-objet={t.objetParDefaut}>
+				<div>
+					<label for="nom">{t.nom}</label>
+					<input id="nom" type="text" autocomplete="name" />
+				</div>
+				<div>
+					<label for="objet">{t.objet}</label>
+					<input id="objet" name="subject" type="text" />
+				</div>
+				<div>
+					<label for="message">{t.message}</label>
+					<textarea id="message" name="body" rows="7"></textarea>
+				</div>
+				<div class="envoi">
+					<button class="bouton rouge" type="submit">{t.preparer}</button>
+					<span class="discret">{t.aide}</span>
+				</div>
+			</form>
+		</section>
+	</div>
+</Base>
+
+<script>
+	import { installerCourriel } from "../../scripts/courriel.ts"
+	installerCourriel(document, adresse => location.assign(adresse))
+</script>
+
+<style>
+	.colonnes {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-start;
+		gap: 56px 96px;
+		padding: 0 var(--marge) 112px;
+	}
+
+	.coordonnees {
+		flex: 1 1 300px;
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 28px;
+	}
+
+	.coordonnees > div {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 4px;
+	}
+
+	.coordonnees li a {
+		display: inline-block;
+		padding: 9px 0;
+	}
+
+	.coordonnees .email {
+		padding: 8px 0;
+		font-size: 18px;
+	}
+
+	.message {
+		flex: 2 1 560px;
+		min-width: 0;
+		max-width: 720px;
+	}
+
+	form {
+		display: flex;
+		flex-direction: column;
+		gap: 18px;
+		margin-top: 18px;
+	}
+
+	form > div {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+	}
+
+	form > .envoi {
+		flex-direction: row;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 10px 20px;
+		font-size: 16px;
+	}
+
+	label {
+		font-weight: 500;
+		font-size: 16px;
+	}
+
+	input,
+	textarea {
+		width: 100%;
+		padding: 11px 14px;
+		border: 1px solid rgb(255 255 255 / 0.42);
+		border-radius: var(--rayon);
+		background: rgb(255 255 255 / 0.09);
+		color: var(--texte);
+		font: 400 16px/1.5 var(--police);
+		transition: border-color 0.2s;
+	}
+
+	:is(input, textarea):hover {
+		border-color: rgb(255 255 255 / 0.7);
+	}
+
+	textarea {
+		display: block;
+		resize: vertical;
+	}
+
+	@media (width < 800px) {
+		.colonnes {
+			gap: 44px;
+			padding-bottom: 64px;
+		}
+
+		.coordonnees,
+		.message {
+			flex-basis: 100%;
+		}
+	}
+</style>

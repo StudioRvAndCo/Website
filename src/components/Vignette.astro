@@ -1,0 +1,49 @@
+---
+import type { ImageMetadata } from "astro"
+import Photo from "./Photo.astro"
+
+/** Épisode ou bonus : une image, un titre et un détail. Sans image, un bloc décrit celle qui manque. */
+interface Props {
+	titre: string
+	detail?: string | undefined
+	image?: ImageMetadata | undefined
+	emplacement?: string | undefined
+	lien?: string | undefined
+	sizes: string
+}
+
+const { titre, detail, image, emplacement, lien, sizes } = Astro.props
+const Balise = lien ? "a" : "div"
+---
+
+<Balise class:list={["carte vignette", { fixe: !lien }]} href={lien} data-carte={lien ? "" : undefined}>
+	{
+		image ? (
+			<span class="cadre">
+				<Photo image={image} alt="" largeurs={[240, 360, 480, 760]} sizes={sizes} />
+			</span>
+		) : (
+			<span class="manquante">{emplacement}</span>
+		)
+	}
+	<span class="vignette-texte">
+		<strong>{titre}</strong>
+		{detail && <span class="discret">{detail}</span>}
+	</span>
+</Balise>
+
+<style>
+	.vignette-texte {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.vignette strong {
+		font-size: 16px;
+		line-height: 1.4;
+	}
+
+	.fixe:hover strong {
+		text-decoration: none;
+	}
+</style>

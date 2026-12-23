@@ -1,0 +1,228 @@
+---
+import { getCollection } from "astro:content"
+import Carte from "../../components/Carte.astro"
+import Hero from "../../components/Hero.astro"
+import Icone from "../../components/Icone.astro"
+import LogoTitre from "../../components/LogoTitre.astro"
+import Photo from "../../components/Photo.astro"
+import Section from "../../components/Section.astro"
+import imageHero from "../../content/productions/soleil-de-plomb/episode-4.jpg"
+import clap from "../../content/productions/soleil-de-plomb/clap.jpg"
+import reunion from "../../content/productions/soleil-de-plomb/reunion.jpg"
+import duel from "../../content/productions/une-quete-de-justice/hero.jpg"
+import concert from "../../content/productions/concert-polyband/affiche.jpg"
+import telephone from "../../content/productions/en-sursis/teaser.jpg"
+import { PROJET } from "../../data/association.ts"
+import { lienReseau } from "../../data/reseaux.ts"
+import Base from "../../layouts/Base.astro"
+import { cheminsLangues, type PropsLangue } from "../../lib/chemins.ts"
+import { actionPrincipale, lienFiche, lienLecture, parOrdre, sousTitreComplet, videoPrincipale } from "../../lib/productions.ts"
+import { siteWeb } from "../../lib/seo.ts"
+import { textes } from "../../lib/textes.ts"
+
+export const getStaticPaths = cheminsLangues
+type Props = PropsLangue
+
+/** Production mise en avant en haut de la page, et celles de la première rangée */
+const UNE = "soleil-de-plomb"
+const RANGEE = ["en-sursis", "un-chemin", "un-ete-entre-amis", "une-quete-de-justice"]
+
+const { langue } = Astro.props
+const t = textes(langue)
+const productions = (await getCollection("productions")).sort(parOrdre)
+const une = productions.find(({ id }) => id === UNE)
+if (!une) throw new Error(`Production introuvable : ${UNE}`)
+const rangee = RANGEE.map(id => productions.find(production => production.id === id)).filter(production => production !== undefined)
+const enDirect = productions.filter(({ data }) => data.categorie === "live")
+
+const pellicule = [
+	{ image: duel, alt: t.accueil.altDuel },
+	{ image: reunion, alt: t.accueil.altReunion },
+	{ image: concert, alt: t.accueil.altConcert, position: "52% center" },
+	{ image: telephone, alt: t.accueil.altTelephone }
+]
+---
+
+<Base
+	{langue}
+	titre={t.accueil.titre}
+	titreSeul
+	description={t.site.description}
+	style="--halo-x:96%;--halo-y:40%"
+	donnees={[siteWeb(Astro.site!)]}
+>
+	<Hero image={imageHero} alt={t.accueil.altHero} position="50% 20%" positionMobile="6% 20%" hauteur={680}>
+		<LogoTitre donnees={une.data} {langue} />
+		<p class="infos">{sousTitreComplet(une.data, langue)}</p>
+		<p>{une.data.resume[langue]}</p>
+		<div class="boutons">
+			<a class="bouton rouge" href={lienLecture(une.id, videoPrincipale(une.data).id)}><Icone />{actionPrincipale(une.data, langue)}</a>
+			<a class="bouton contour" href={lienFiche(une.id)}>{t.accueil.enSavoirPlus}</a>
+		</div>
+	</Hero>
+
+	<Section titre={t.accueil.films} lien={{ texte: t.production.toutLeCatalogue, url: "/catalogue/" }} immobile>
+		<div class="grille glisse">
+			{rangee.map(production => <Carte {production} {langue} />)}
+		</div>
+	</Section>
+
+	<section class="section projet">
+		<div class="manquante">{t.accueil.photoProjet}</div>
+		<div class="projet-texte">
+			<h2>{t.accueil.enPreparation}</h2>
+			<p><strong>{PROJET.titre[langue]}</strong></p>
+			<p class="discret">{PROJET.format[langue]}</p>
+			<p>{PROJET.texte[langue]}</p>
+			<div><a class="lien" href={lienReseau("Instagram")}>{t.accueil.suivreInstagram}</a></div>
+		</div>
+	</section>
+
+	<Section titre={t.accueil.concertEmission}>
+		<div class="grille large glisse">
+			{enDirect.map(production => <Carte {production} {langue} resume ratio="21 / 9" sizes="(width < 800px) 250px, (width < 1000px) 90vw, 690px" />)}
+		</div>
+	</Section>
+
+	<div class="pellicule" role="group" aria-label={t.accueil.tournages} tabindex="0">
+		{
+			pellicule.map(({ image, alt, position }) => (
+				<div style={position ? `--position:${position}` : undefined}>
+					<Photo image={image} alt={alt} largeurs={[420, 640, 900]} sizes="(width < 800px) 420px, 560px" />
+				</div>
+			))
+		}
+	</div>
+
+	<section class="section presentation">
+		<div class="presentation-texte">
+			<h2>{t.accueil.associationTitre}</h2>
+			<p>{t.accueil.associationTexte}</p>
+			<div><a class="lien" href="/association/">{t.accueil.decouvrir}</a></div>
+		</div>
+		<div class="presentation-image">
+			<Photo image={clap} alt={t.accueil.altClap} largeurs={[480, 760, 1000]} sizes="(width < 800px) 100vw, 680px" />
+		</div>
+	</section>
+</Base>
+
+<style>
+	.projet,
+	.presentation {
+		flex-direction: row;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 24px 48px;
+	}
+
+	.presentation {
+		column-gap: 72px;
+	}
+
+	.projet > *,
+	.presentation > * {
+		flex: 1 1 440px;
+		min-width: 0;
+	}
+
+	.projet .manquante {
+		--ratio: 21 / 9;
+	}
+
+	.projet-texte,
+	.presentation-texte {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+	}
+
+	.projet-texte p {
+		max-width: 56ch;
+	}
+
+	.presentation-texte {
+		gap: 14px;
+	}
+
+	.presentation-texte p {
+		max-width: 60ch;
+	}
+
+
+	.presentation-image :global(img) {
+		width: 100%;
+		height: 340px;
+		object-fit: cover;
+		filter: grayscale(1);
+		mask-image:
+			linear-gradient(90deg, transparent 0, #000 26%, #000 78%, transparent 100%),
+			linear-gradient(180deg, transparent 0, #000 18%, #000 78%, transparent 100%);
+		mask-composite: intersect;
+	}
+
+	.pellicule {
+		--fondu: clamp(0px, (100vw - 1544px) / 2, 180px);
+		display: flex;
+		max-width: 1544px;
+		margin: 0 auto 104px;
+		mask-image:
+			linear-gradient(180deg, transparent 0, #000 22%, #000 74%, transparent 100%),
+			linear-gradient(90deg, transparent -1px, #000 var(--fondu), #000 calc(100% - var(--fondu)), transparent calc(100% + 1px));
+		mask-composite: intersect;
+	}
+
+	.pellicule > div {
+		flex: 1 1 0;
+		min-width: 0;
+		margin: 0 -26px;
+	}
+
+	.pellicule :global(img) {
+		width: 100%;
+		height: 280px;
+		object-fit: cover;
+		object-position: var(--position, center);
+		filter: grayscale(1);
+		mask-image: linear-gradient(90deg, transparent 0, #000 56px, #000 calc(100% - 56px), transparent 100%);
+	}
+
+	@media (width < 800px) {
+		.projet,
+		.presentation {
+			gap: 16px;
+		}
+
+		.presentation {
+			row-gap: 24px;
+		}
+
+		.projet > *,
+		.presentation > * {
+			flex-basis: 100%;
+		}
+
+		.projet .manquante {
+			--ratio: 16 / 9;
+		}
+
+		.presentation-image :global(img) {
+			height: 240px;
+		}
+
+		.pellicule {
+			margin-bottom: 60px;
+			overflow-x: auto;
+			scrollbar-width: none;
+			mask-image: linear-gradient(180deg, transparent 0, #000 22%, #000 74%, transparent 100%);
+		}
+
+		.pellicule > div {
+			flex: none;
+			width: 260px;
+		}
+
+		.pellicule :global(img) {
+			height: 210px;
+		}
+	}
+</style>

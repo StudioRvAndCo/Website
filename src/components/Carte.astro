@@ -1,0 +1,39 @@
+---
+import { lienFiche, lienLecture, precisions, sousTitre, videoPrincipale, type Production } from "../lib/productions.ts"
+import type { Langue } from "../lib/langue.ts"
+import Photo from "./Photo.astro"
+
+interface Props {
+	production: Production
+	langue: Langue
+	/** Ouvre la fiche, ou directement la vidéo */
+	vers?: "fiche" | "lecture"
+	resume?: boolean
+	ratio?: string
+	sizes?: string
+}
+
+const {
+	production: { id, data },
+	langue,
+	vers = "fiche",
+	resume = false,
+	ratio,
+	sizes = "(width < 800px) 250px, (width < 1000px) 45vw, 340px"
+} = Astro.props
+const lien = vers === "fiche" ? lienFiche(id) : lienLecture(id, videoPrincipale(data).id)
+const { image, position, entiere } = data.affiche
+const style = [position !== "center" && `--position:${position}`, ratio && `--ratio:${ratio}`].filter(Boolean).join(";")
+---
+
+<a class="carte" href={lien} data-carte>
+	<span class:list={["cadre", { entiere }]} style={style || undefined}>
+		<Photo {image} alt="" largeurs={[320, 480, 700, 960]} {sizes} />
+	</span>
+	<span class="carte-texte">
+		<strong>{data.titre[langue]}</strong>
+		<span class="discret">{sousTitre(data, langue)}</span>
+		{resume && <span class="discret precisions">{precisions(data, langue)}</span>}
+	</span>
+	{resume && <span class="discret resume">{data.resume[langue]}</span>}
+</a>

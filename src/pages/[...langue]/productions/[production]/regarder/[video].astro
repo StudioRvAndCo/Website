@@ -1,0 +1,173 @@
+---
+import { getCollection, getEntries } from "astro:content"
+import { getImage } from "astro:assets"
+import Carte from "../../../../../components/Carte.astro"
+import Lecteur from "../../../../../components/Lecteur.astro"
+import ListeVideos from "../../../../../components/ListeVideos.astro"
+import Section from "../../../../../components/Section.astro"
+import Base from "../../../../../layouts/Base.astro"
+import { pourChaqueLangue } from "../../../../../lib/chemins.ts"
+import {
+	ambiance,
+	lienFiche,
+	lienLecture,
+	lienYoutube,
+	sousTitreVideo,
+	videoPrincipale,
+	videoSuivante
+} from "../../../../../lib/productions.ts"
+import * as seo from "../../../../../lib/seo.ts"
+import { textes } from "../../../../../lib/textes.ts"
+
+export async function getStaticPaths() {
+	const videos = (await getCollection("productions")).flatMap(production => production.data.videos.map(video => ({ production, video })))
+	return pourChaqueLangue(videos, ({ production, video }) => ({ production: production.id, video: video.id }))
+}
+
+const {
+	langue,
+	element: { production, video }
+} = Astro.props
+const { id, data } = production
+const textesSite = textes(langue)
+const t = textesSite.lecture
+const titre = video.titre[langue]
+const titreProduction = data.titre[langue]
+const image = video.image ?? data.affiche.image
+
+const suivante = videoSuivante(data, video)
+const suggestions = await getEntries(data.aDecouvrir)
+const [ensuite] = suggestions
+
+// Un film porte le titre de sa production : inutile de le répéter
+const titrePage = titre === titreProduction ? `${titre}, ${data.format[langue].toLowerCase()}` : `${titre}, ${titreProduction}`
+const description = `${t.description(titre, sousTitreVideo(video, data, langue))} ${data.resume[langue]}`
+const site = Astro.site!
+const vignette = await getImage({ src: image, width: 1200, height: 675, fit: "cover", format: "jpg", quality: 80 })
+const donnees = [
+	seo.video(site, id, data, video, { titre: titrePage, description, image: new URL(vignette.src, site).href }),
+	seo.filAriane(site, [
+		[textesSite.site.nom, "/"],
+		[titreProduction, lienFiche(id)],
+		[titre, lienLecture(id, video.id)]
+	])
+]
+---
+
+<Base {langue} titre={titrePage} {description} {image} type="video.other" style={`${ambiance(data)};--halo-x:90%;--halo-y:6%`} {donnees}>
+	<div class="lecture">
+		<div class:list={["disposition", { seule: data.videos.length === 1 }]}>
+			<div class="principal">
+				<Lecteur {video} {image} {titre} {langue} position={video.image ? undefined : data.affiche.position} />
+				<div class="legende">
+					<div class="titre">
+						<h1>{titre}</h1>
+						<p class="discret">{sousTitreVideo(video, data, langue)}</p>
+					</div>
+					<div class="boutons">
+						{
+							suivante ? (
+								<a class="bouton" href={lienLecture(id, suivante.id)} data-suivante>
+									{suivante.type === "morceau" ? t.morceauSuivant : t.episodeSuivant}
+								</a>
+							) : (
+								ensuite && (
+									<a class="bouton" href={lienLecture(ensuite.id, videoPrincipale(ensuite.data).id)}>
+										{t.titreSuivant}
+									</a>
+								)
+							)
+						}
+						<a class="bouton contour" href={lienFiche(id)}>{t.voirFiche}</a>
+					</div>
+				</div>
+			</div>
+			{data.videos.length > 1 && <ListeVideos {production} courante={video} {langue} />}
+		</div>
+	</div>
+
+	<Section titre={t.aRegarder} lien={{ texte: t.voirYoutube, url: lienYoutube(video) }}>
+		<div class="grille glisse">
+			{suggestions.map(suggestion => <Carte production={suggestion} {langue} vers="lecture" />)}
+		</div>
+	</Section>
+</Base>
+
+<script>
+	import { installerLecteur } from "../../../../../scripts/lecteur.ts"
+	installerLecteur(document, sessionStorage, location.pathname)
+</script>
+
+<style>
+	.lecture {
+		padding: 8px var(--marge) 104px;
+	}
+
+	.disposition {
+		container-type: inline-size;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-start;
+		gap: 40px 32px;
+	}
+
+	.principal {
+		flex: 999 1 600px;
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 18px;
+	}
+
+	.seule .principal {
+		flex: 0 1 1080px;
+		margin: 0 auto;
+	}
+
+	.legende {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 14px 32px;
+	}
+
+	.titre {
+		flex: 1 1 320px;
+		min-width: 0;
+	}
+
+	h1 {
+		font-size: 28px;
+		line-height: 1.25;
+		letter-spacing: 0;
+	}
+
+	.titre p {
+		margin-top: 4px;
+		font-size: 16px;
+	}
+
+	@media (width < 800px) {
+		.lecture {
+			padding: 4px 20px 64px;
+		}
+
+		.disposition {
+			gap: 44px;
+		}
+
+		.principal,
+		.titre {
+			flex-basis: 100%;
+		}
+
+		h1 {
+			font-size: 24px;
+		}
+
+		.boutons {
+			width: 100%;
+		}
+	}
+</style>
