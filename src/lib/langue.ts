@@ -9,7 +9,8 @@ export const LANGUES = ["fr", "en"] as const
 export type Langue = (typeof LANGUES)[number]
 
 export const COOKIE = "langue"
-export const ROUTE_LANGUE = "/langue"
+/** Barre finale obligatoire : `astro dev` refuse les adresses qui n'en ont pas (trailingSlash) */
+export const ROUTE_LANGUE = "/langue/"
 const UN_AN = 60 * 60 * 24 * 365
 
 export const estLangue = (valeur: unknown): valeur is Langue => LANGUES.includes(valeur as Langue)

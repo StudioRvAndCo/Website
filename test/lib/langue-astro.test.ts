@@ -39,7 +39,7 @@ describe("serveur de développement", () => {
 	})
 
 	it("répond au sélecteur de langue", async () => {
-		const reponse = await demander("/langue", { methode: "POST", corps: "langue=en&retour=%2Fcontact%2F" })
+		const reponse = await demander("/langue/", { methode: "POST", corps: "langue=en&retour=%2Fcontact%2F" })
 		expect(reponse).toMatchObject({ statut: 303, entetes: { location: "/contact/" }, continue: false })
 		expect(reponse.entetes["set-cookie"]).toMatch(/^langue=en;(?!.*Secure)/)
 	})

@@ -53,14 +53,14 @@ describe("pages", () => {
 
 describe("langue", () => {
 	it("enregistre le choix du formulaire", async () => {
-		const reponse = await demander("/langue", { method: "POST", body: new URLSearchParams({ langue: "en", retour: "/contact/" }) })
+		const reponse = await demander("/langue/", { method: "POST", body: new URLSearchParams({ langue: "en", retour: "/contact/" }) })
 		expect(reponse.status).toBe(303)
 		expect(reponse.headers.get("Location")).toBe("/contact/")
 		expect(reponse.headers.get("Set-Cookie")).toContain("langue=en")
 	})
 
-	it("renvoie à l'accueil quand on ouvre /langue directement", async () => {
-		const reponse = await demander("/langue")
+	it("renvoie à l'accueil quand on ouvre /langue/ directement", async () => {
+		const reponse = await demander("/langue/")
 		expect(reponse.status).toBe(303)
 		expect(reponse.headers.get("Location")).toBe("https://rvandco.fr/")
 	})

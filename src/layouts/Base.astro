@@ -5,7 +5,7 @@ import logo from "../assets/images/logo.png"
 import imageParDefaut from "../content/productions/soleil-de-plomb/affiche.jpg"
 import Direct from "../components/Direct.astro"
 import { RESEAUX } from "../data/reseaux.ts"
-import { sansPrefixe, type Langue } from "../lib/langue.ts"
+import { ROUTE_LANGUE, sansPrefixe, type Langue } from "../lib/langue.ts"
 import { association, enJsonLd } from "../lib/seo.ts"
 import { textes } from "../lib/textes.ts"
 import scriptTransitions from "../scripts/transitions.js?raw"
@@ -146,7 +146,7 @@ const prechargement = JSON.stringify({ prefetch: [{ where: { href_matches: "/*" 
 							))
 						}
 					</ul>
-					<form class="langues" method="post" action="/langue" aria-label={t.site.langue}>
+					<form class="langues" method="post" action={ROUTE_LANGUE} aria-label={t.site.langue}>
 						<input type="hidden" name="retour" value={chemin} />
 						{
 							langues.map(({ code, nom }) => (
