@@ -1,0 +1,200 @@
+# Concert PolyBand
+# Les champs sont décrits dans src/content.config.ts et dans le README.
+ordre: 7
+titre: { fr: "Concert PolyBand", en: "PolyBand Concert" }
+format: { fr: "Captation", en: "Concert film" }
+categorie: live
+debut: "2022-03-17"
+minutes: 83
+resume:
+  fr: "Captation intégrale du concert donné le 17 mars 2022 par PolyBand, le groupe de musique de l’école d’ingénieurs Polytech Grenoble."
+  en: "Full recording of the concert given on 17 March 2022 by PolyBand, the student band of the Polytech Grenoble engineering school."
+
+couleurs:
+  halo: "40 150 170"
+  fond: ["#0d191c", "#132327", "#1e1f2a", "#272029"]
+  texte: "#eef7f7"
+  accent: "#8fd8e2"
+  secondaire: "#c7d7dc"
+
+affiche:
+  image: ./affiche.jpg
+  position: "54% center"
+hero:
+  image: ./affiche.jpg
+  alt: { fr: "Le groupe PolyBand sur scène", en: "The band PolyBand on stage" }
+  position: "54% center"
+  positionMobile: "54% center"
+lien:
+  texte: "Playlist"
+  url: https://youtube.com/playlist?list=PLSBzstMGFp53nJ4RpcZImbOLHwMvDiJH4
+
+videos:
+  - id: concert-entier
+    youtube: "0UPAkve4my8"
+    type: concert
+    titre: { fr: "Concert PolyBand", en: "PolyBand Concert" }
+    duree: 4997
+    publiee: "2022-09-11T09:00:14-07:00"
+  - id: seven-nation-army
+    youtube: "xgPG3UjeU7g"
+    type: morceau
+    numero: 1
+    titre: "Seven Nation Army"
+    artiste: "The White Stripes"
+    duree: 263
+    publiee: "2022-08-13T09:00:36-07:00"
+  - id: treasure
+    youtube: "q0SXeKzkats"
+    type: morceau
+    numero: 2
+    titre: "Treasure"
+    artiste: "Bruno Mars"
+    duree: 191
+    publiee: "2022-08-16T09:00:26-07:00"
+  - id: back-to-black
+    youtube: "kZx_rORsBnA"
+    type: morceau
+    numero: 3
+    titre: "Back to Black"
+    artiste: "Amy Winehouse"
+    duree: 273
+    publiee: "2022-08-14T09:00:32-07:00"
+  - id: je-dis-aime
+    youtube: "0RclOCskjuM"
+    type: morceau
+    numero: 4
+    titre: "Je dis aime"
+    artiste: "-M-"
+    duree: 225
+    publiee: "2022-08-17T09:00:01-07:00"
+  - id: nothing-else-matters
+    youtube: "Xqn07qKHtzI"
+    type: morceau
+    numero: 5
+    titre: "Nothing Else Matters"
+    artiste: "Metallica"
+    duree: 361
+    publiee: "2022-08-15T09:00:19-07:00"
+  - id: proud-mary
+    youtube: "F5m1xWlFnlI"
+    type: morceau
+    numero: 6
+    titre: "Proud Mary"
+    artiste: "Tina Turner"
+    duree: 327
+    publiee: "2022-08-20T09:00:07-07:00"
+  - id: beggin
+    youtube: "WHJ9Q7ms9-M"
+    type: morceau
+    numero: 7
+    titre: "Beggin’"
+    artiste: "Måneskin"
+    duree: 285
+    publiee: "2022-08-19T09:00:30-07:00"
+  - id: still-loving-you
+    youtube: "XL49ZMIbndk"
+    type: morceau
+    numero: 8
+    titre: "Still Loving You"
+    artiste: "Scorpions"
+    duree: 368
+    publiee: "2022-08-18T09:00:31-07:00"
+  - id: la-groupie-du-pianiste
+    youtube: "jtE-LZmGBiI"
+    type: morceau
+    numero: 9
+    titre: "La groupie du pianiste"
+    artiste: "Michel Berger"
+    duree: 266
+    publiee: "2022-08-21T09:00:23-07:00"
+  - id: mamma-mia
+    youtube: "eZRJpaMWRK8"
+    type: morceau
+    numero: 10
+    titre: "Mamma Mia"
+    artiste: "ABBA"
+    duree: 225
+    publiee: "2022-08-22T09:00:20-07:00"
+  - id: dis-moi
+    youtube: "-k3COniY1yc"
+    type: morceau
+    numero: 11
+    titre: "Dis-moi"
+    artiste: "BB Brunes"
+    duree: 169
+    publiee: "2022-08-27T09:00:00-07:00"
+  - id: l-homme-presse
+    youtube: "JSaE5zzEq8M"
+    type: morceau
+    numero: 12
+    titre: "L’homme pressé"
+    artiste: "Noir Désir"
+    duree: 270
+    publiee: "2022-08-31T09:00:21-07:00"
+  - id: don-t-stop-me-now
+    youtube: "awPZLnXmi5A"
+    type: morceau
+    numero: 13
+    titre: "Don’t Stop Me Now"
+    artiste: "Queen"
+    duree: 236
+    publiee: "2022-08-30T09:00:01-07:00"
+  - id: johnny-b-goode
+    youtube: "_Kxo0OWxEPY"
+    type: morceau
+    numero: 14
+    titre: "Johnny B. Goode"
+    artiste: "Chuck Berry"
+    duree: 203
+    publiee: "2022-08-29T09:00:18-07:00"
+  - id: come-and-get-your-love
+    youtube: "DSmFEXI9o_k"
+    type: morceau
+    numero: 15
+    titre: "Come and Get Your Love"
+    artiste: "Redbone"
+    duree: 164
+    publiee: "2022-08-28T09:00:16-07:00"
+  - id: comfortably-numb
+    youtube: "0Hz_FxYJTMo"
+    type: morceau
+    numero: 16
+    titre: "Comfortably Numb"
+    artiste: "Pink Floyd"
+    duree: 399
+    publiee: "2022-08-23T09:00:01-07:00"
+  - id: yolo
+    youtube: "wE2c7715e60"
+    type: morceau
+    numero: 17
+    titre: "Yolo"
+    artiste: "PV Nova"
+    duree: 304
+    publiee: "2022-08-24T09:00:41-07:00"
+  - id: le-bien-qui-fait-mal
+    youtube: "SaSt1beFUsY"
+    type: morceau
+    numero: 18
+    titre: "Le bien qui fait mal"
+    artiste: "Mozart, l’opéra rock"
+    duree: 183
+    publiee: "2022-08-25T09:00:28-07:00"
+  - id: new-born
+    youtube: "JMII4z_TkIw"
+    type: morceau
+    numero: 19
+    titre: "New Born"
+    artiste: "Muse"
+    duree: 352
+    publiee: "2022-08-26T09:00:19-07:00"
+
+fiche:
+  - libelle: { fr: "Captation vidéo", en: "Video recording" }
+    valeur: { fr: "[à compléter]", en: "[to be completed]" }
+  - libelle: { fr: "Son", en: "Sound" }
+    valeur: { fr: "[à compléter]", en: "[to be completed]" }
+  - libelle: { fr: "Musiciens", en: "Musicians" }
+    valeur: { fr: "[à compléter]", en: "[to be completed]" }
+
+aDecouvrir: [les-chroniques, soleil-de-plomb, en-sursis, un-chemin]

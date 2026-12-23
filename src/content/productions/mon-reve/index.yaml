@@ -1,0 +1,57 @@
+# Mon rêve : Ingénieur en conception
+# Les champs sont décrits dans src/content.config.ts et dans le README.
+ordre: 5
+titre: "Mon rêve : Ingénieur en conception"
+format: { fr: "Court-métrage", en: "Short film" }
+categorie: courts
+debut: "2021-06-21"
+minutes: 3
+resume:
+  fr: "Une présentation du métier d’ingénieur en conception, réalisée pour l’édition 2021 du concours Je Filme le Métier qui me Plaît."
+  en: "A look at the work of a design engineer, made for the 2021 edition of the French competition Je Filme le Métier qui me Plaît."
+
+couleurs:
+  halo: "110 150 225"
+  fond: ["#0f1523", "#17213a", "#141d30", "#0d1320"]
+  texte: "#e9eef7"
+  accent: "#a9c3f2"
+  secondaire: "#b3bfd4"
+
+affiche:
+  image: ./affiche.jpg
+hero:
+  image: ./affiche.jpg
+  alt: { fr: "Deux personnes travaillent sur le modèle 3D d’une ampoule", en: "Two people work on the 3D model of a light bulb" }
+  position: "42% center"
+  positionMobile: "42% center"
+
+videos:
+  - id: film
+    youtube: "VGxhRWwzJ8k"
+    type: film
+    titre: "Mon rêve : Ingénieur en conception"
+    duree: 172
+    publiee: "2021-06-21T10:43:59-07:00"
+    image: ./affiche.jpg
+
+images:
+  - image: ./entretien.jpg
+    alt: { fr: "Un entretien face à face", en: "A face-to-face interview" }
+  - image: ./ampoule.jpg
+    alt: { fr: "Des mains posent une douille d’ampoule", en: "Hands fitting a light bulb socket" }
+
+distinctions:
+  - libelle: "Je Filme le Métier qui me Plaît, 2021"
+    valeur: { fr: "Sélection officielle", en: "Official selection" }
+  - libelle: "Parcours Métier Awards"
+    valeur: { fr: "Finaliste", en: "Finalist" }
+
+fiche:
+  - libelle: { fr: "Réalisation", en: "Directed by" }
+    valeur: { fr: "[à compléter]", en: "[to be completed]" }
+  - libelle: { fr: "Image et son", en: "Camera and sound" }
+    valeur: { fr: "[à compléter]", en: "[to be completed]" }
+  - libelle: { fr: "Distribution", en: "Cast" }
+    valeur: { fr: "[à compléter]", en: "[to be completed]" }
+
+aDecouvrir: [en-sursis, un-chemin, une-quete-de-justice, soleil-de-plomb]

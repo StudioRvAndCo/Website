@@ -1,0 +1,115 @@
+# Un Été Entre Amis
+# Les champs sont décrits dans src/content.config.ts et dans le README.
+ordre: 6
+titre: "Un Été Entre Amis"
+format: { fr: "Série", en: "Series" }
+categorie: series
+debut: "2019-11-23"
+fin: "2020-01-11"
+minutes: 27
+resume:
+  fr: "Trois amis partent en vacances à la campagne. Le séjour s’annonçait paisible, mais les imprévus et les caractères bien trempés de chacun en décident autrement."
+  en: "Three friends go on holiday in the countryside. It was meant to be a quiet stay, but unexpected events and strong personalities decide otherwise."
+
+couleurs:
+  halo: "150 176 52"
+  fond: ["#10201b", "#162c23", "#142a27", "#213226"]
+  texte: "#f5f8ea"
+  accent: "#cfe28a"
+  secondaire: "#cadccf"
+
+affiche:
+  image: ./affiche.jpg
+hero:
+  image: ./hero.jpg
+  alt: { fr: "Quatre amis discutent à l’ombre d’un arbre", en: "Four friends chat in the shade of a tree" }
+  positionMobile: "40% center"
+
+videos:
+  - id: voyage-voyage
+    youtube: "9RPikzzszqE"
+    type: episode
+    numero: 1
+    titre: "Voyage Voyage"
+    duree: 145
+    publiee: "2019-11-23T11:00:00-08:00"
+    image: ./episode-1.jpg
+  - id: reunion-de-famille
+    youtube: "L67qoEURy7M"
+    type: episode
+    numero: 2
+    titre: "Réunion de famille"
+    duree: 201
+    publiee: "2019-11-30T11:00:00-08:00"
+    image: ./episode-2.jpg
+  - id: le-mechant
+    youtube: "scgf2-FId_M"
+    type: episode
+    numero: 3
+    titre: "Le méchant"
+    duree: 182
+    publiee: "2019-12-07T11:00:04-08:00"
+    image: ./episode-3.jpg
+  - id: un-nouvel-ami
+    youtube: "ud8DbpdYpM0"
+    type: episode
+    numero: 4
+    titre: "Un nouvel ami"
+    duree: 154
+    publiee: "2019-12-14T11:00:06-08:00"
+    image: ./episode-4.jpg
+  - id: le-bougon
+    youtube: "56kwiV_swz0"
+    type: episode
+    numero: 5
+    titre: "Le Bougon"
+    duree: 203
+    publiee: "2019-12-21T11:00:00-08:00"
+    image: ./episode-5.jpg
+  - id: echec-et-mat
+    youtube: "sbYMaKNa9lQ"
+    type: episode
+    numero: 6
+    titre: "Échec et mat"
+    duree: 258
+    publiee: "2019-12-28T11:00:07-08:00"
+    image: ./episode-6.jpg
+  - id: le-chafouin
+    youtube: "doXilwQfumM"
+    type: episode
+    numero: 7
+    titre: "Le Chafouin"
+    duree: 260
+    publiee: "2020-01-04T11:00:04-08:00"
+    image: ./episode-7.jpg
+  - id: la-raclette
+    youtube: "QSmeVk_h7p8"
+    type: episode
+    numero: 8
+    titre: "La raclette"
+    duree: 198
+    publiee: "2020-01-11T11:00:06-08:00"
+    image: ./episode-8.jpg
+  - id: bande-annonce
+    youtube: "4ocuWpbwhnE"
+    type: bande-annonce
+    titre: { fr: "Bande-annonce", en: "Trailer" }
+    duree: 79
+    publiee: "2019-11-17T03:51:56-08:00"
+    image: ./affiche.jpg
+
+bonus:
+  - titre: { fr: "[Bêtisier à ajouter]", en: "[Bloopers to be added]" }
+    emplacement: { fr: "Image du bêtisier", en: "Bloopers image" }
+  - titre: { fr: "[Photos de tournage]", en: "[Behind-the-scenes photos]" }
+    emplacement: { fr: "Photo de tournage", en: "Behind-the-scenes photo" }
+
+fiche:
+  - libelle: { fr: "Réalisation", en: "Directed by" }
+    valeur: { fr: "[à compléter]", en: "[to be completed]" }
+  - libelle: { fr: "Scénario", en: "Written by" }
+    valeur: { fr: "[à compléter]", en: "[to be completed]" }
+  - libelle: { fr: "Distribution", en: "Cast" }
+    valeur: { fr: "[à compléter]", en: "[to be completed]" }
+
+aDecouvrir: [soleil-de-plomb, en-sursis, un-chemin, une-quete-de-justice]

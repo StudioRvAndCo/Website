@@ -1,0 +1,168 @@
+# Les Chroniques
+# Les champs sont décrits dans src/content.config.ts et dans le README.
+ordre: 8
+titre: "Les Chroniques"
+format: { fr: "Émission", en: "Talk show" }
+categorie: live
+debut: "2021-11-16"
+fin: "2023-06-07"
+resume:
+  fr: "Une émission diffusée en direct sur Twitch. Autour de Bastien, les chroniqueurs parlent sciences, cinéma, musique, architecture et jeu vidéo."
+  en: "A talk show streamed live on Twitch. Around Bastien, the panellists talk about science, cinema, music, architecture and video games."
+
+couleurs:
+  halo: "142 84 232"
+  fond: ["#161221", "#1f1a2e", "#261f34", "#2b1f2f"]
+  texte: "#f3effc"
+  accent: "#c9b3fb"
+  secondaire: "#d2c9e2"
+
+affiche:
+  image: ./affiche.jpg
+  position: "88% center"
+hero:
+  image: ./affiche.jpg
+  alt: { fr: "Le plateau des Chroniques pendant un direct", en: "The set of Les Chroniques during a live show" }
+  position: "86% center"
+  positionMobile: "86% center"
+lien:
+  texte: { fr: "Suivre sur Twitch", en: "Follow on Twitch" }
+  url: https://twitch.tv/studiorvandco
+
+videos:
+  - id: civilization-et-musique
+    youtube: "AElNi2iArAI"
+    type: emission
+    titre: "Civilization et Musique"
+    date: "2023-06-07"
+    duree: 10434
+    publiee: "2023-06-15T06:00:08-07:00"
+  - id: architecture-et-algorithmique
+    youtube: "2Ak_g5LaFmE"
+    type: emission
+    titre: "Architecture et Algorithmique"
+    date: "2023-05-24"
+    duree: 8922
+    publiee: "2023-06-04T06:00:02-07:00"
+  - id: incas-metal-et-gaming
+    youtube: "_NFYLyY7Cc0"
+    type: emission
+    titre: "Incas, Metal et Gaming"
+    date: "2023-05-04"
+    duree: 11930
+    publiee: "2023-05-18T06:00:22-07:00"
+  - id: apollo-badminton-et-super-nintendo
+    youtube: "0HaViJ7gFmc"
+    type: emission
+    titre: "Apollo, Badminton et Super Nintendo"
+    date: "2023-04-19"
+    duree: 10427
+    publiee: "2023-04-30T07:00:00-07:00"
+  - id: lovecraft-empire-mongol-et-enigma
+    youtube: "5WVbXDtUR1s"
+    type: emission
+    titre: "Lovecraft, empire mongol et Enigma"
+    date: "2023-04-06"
+    duree: 12089
+    publiee: "2023-04-18T06:00:04-07:00"
+  - id: cassini-huygens-informatique-et-picsou
+    youtube: "ea047mxbZd0"
+    type: emission
+    titre: "Cassini-Huygens, informatique et Picsou"
+    date: "2023-03-07"
+    duree: 12302
+    publiee: "2023-03-17T09:00:27-07:00"
+  - id: variete-francaise-architecture-et-cartographie
+    youtube: "Y9lQnkRNADs"
+    type: emission
+    titre: "Variété française, Architecture et Cartographie"
+    date: "2023-02-20"
+    duree: 10455
+    publiee: "2023-03-06T06:00:17-08:00"
+  - id: temps-montagne-magique-et-pokemon
+    youtube: "qojRryvD0E8"
+    type: emission
+    titre: "Temps, Montagne magique et Pokémon"
+    date: "2023-01-26"
+    duree: 11389
+    publiee: "2023-02-03T06:00:59-08:00"
+  - id: artemis-i-natation-artistique-et-ultimate
+    youtube: "VzMwRXaFETU"
+    type: emission
+    titre: "Artémis I, Natation artistique et Ultimate"
+    date: "2023-01-10"
+    duree: 9103
+    publiee: "2023-01-23T06:00:25-08:00"
+  - id: speciale-gaming-splatoon
+    youtube: "MShVM1JIjuo"
+    type: emission
+    titre: "Spéciale Gaming : Splatoon"
+    date: "2022-12-14"
+    duree: 10974
+    publiee: "2022-12-21T06:00:11-08:00"
+  - id: speciale-architecture-la-cite-radieuse-de-le-corbusier
+    youtube: "h31rgbU1GIk"
+    type: emission
+    titre: "Spéciale Architecture : La Cité Radieuse de Le Corbusier"
+    date: "2022-11-29"
+    duree: 8627
+    publiee: "2022-12-10T06:00:17-08:00"
+  - id: spirou-luchino-visconti-et-grenoble
+    youtube: "NRnAJqIbDVE"
+    type: emission
+    titre: "Spirou, Luchino Visconti et Grenoble"
+    date: "2022-11-05"
+    duree: 10873
+    publiee: "2022-11-16T06:00:10-08:00"
+  - id: re2020-taylor-swift-et-jeux-d-aventure
+    youtube: "NBwXfo4QsqU"
+    type: emission
+    titre: "RE2020, Taylor Swift et Jeux d’aventure"
+    date: "2022-10-18"
+    duree: 9434
+    publiee: "2022-10-28T06:00:24-07:00"
+  - id: alpinisme-nba-et-doublage
+    youtube: "D4tK0_qnZiQ"
+    type: emission
+    titre: "Alpinisme, NBA et Doublage"
+    date: "2022-05-17"
+    duree: 15058
+    publiee: "2022-06-11T05:00:17-07:00"
+  - id: blues-histoire-et-last-man
+    youtube: "CRiyd5azoKo"
+    type: emission
+    titre: "Blues, Histoire et Last Man"
+    date: "2022-04-27"
+    duree: 14479
+    publiee: "2022-05-16T05:00:12-07:00"
+  - id: stephen-king-architecture-et-pokemon
+    youtube: "MnazeB0gHDg"
+    type: emission
+    titre: "Stephen King, Architecture et Pokémon"
+    date: "2022-03-14"
+    duree: 13782
+    publiee: "2022-04-03T11:00:07-07:00"
+  - id: architecture-minecraft-et-pokemon
+    youtube: "Z8pq7VMTtXc"
+    type: emission
+    titre: "Architecture, Minecraft et Pokémon"
+    date: "2021-12-01"
+    duree: 12035
+    publiee: "2021-12-25T01:00:15-08:00"
+  - id: james-webb-metroid-esport-et-cinema
+    youtube: "GuYfV7U6w8E"
+    type: emission
+    titre: "James Webb, Metroid, Esport et Cinéma"
+    date: "2021-11-16"
+    duree: 14947
+    publiee: "2021-11-30T07:00:09-08:00"
+
+fiche:
+  - libelle: { fr: "Présentation", en: "Host" }
+    valeur: "Bastien"
+  - libelle: { fr: "Chroniqueurs", en: "Panellists" }
+    valeur: { fr: "[à compléter]", en: "[to be completed]" }
+  - libelle: { fr: "Régie", en: "Control room" }
+    valeur: { fr: "[à compléter]", en: "[to be completed]" }
+
+aDecouvrir: [concert-polyband, soleil-de-plomb, en-sursis, un-chemin]

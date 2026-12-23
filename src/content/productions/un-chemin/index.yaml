@@ -1,0 +1,63 @@
+# Un Chemin
+# Les champs sont décrits dans src/content.config.ts et dans le README.
+ordre: 3
+titre: "Un Chemin"
+format: { fr: "Court-métrage", en: "Short film" }
+categorie: courts
+debut: "2022-02-20"
+minutes: 15
+resume:
+  fr: "Une pandémie a dévasté l’humanité. Deux amis prennent la route pour tenter de survivre."
+  en: "A pandemic has devastated humanity. Two friends take to the road to try to survive."
+
+couleurs:
+  halo: "206 132 62"
+  fond: ["#161c25", "#1e2430", "#2a282e", "#382e28"]
+  texte: "#f3efe4"
+  accent: "#e3b06a"
+  secondaire: "#d3d1d0"
+
+affiche:
+  image: ./affiche.jpg
+hero:
+  image: ./hero.jpg
+  alt: { fr: "Un homme chargé d’un sac à dos s’arrête près d’un rocher", en: "A man carrying a backpack stops by a rock" }
+  positionMobile: "64% center"
+
+videos:
+  - id: film
+    youtube: "GXBSu6fq4Wc"
+    type: film
+    titre: "Un Chemin"
+    duree: 882
+    publiee: "2022-02-20T11:01:06-08:00"
+    image: ./hero.jpg
+  - id: bande-annonce
+    youtube: "_l7kKMNtdV0"
+    type: bande-annonce
+    titre: { fr: "Bande-annonce", en: "Trailer" }
+    duree: 69
+    publiee: "2022-02-08T09:00:44-08:00"
+    image: ./bande-annonce.jpg
+
+images:
+  - image: ./haies.jpg
+    alt: { fr: "Les deux amis avancent entre les haies", en: "The two friends walk between the hedges" }
+  - image: ./affiche.jpg
+    alt: { fr: "Deux marcheurs de dos sur un chemin de pierres", en: "Two hikers seen from behind on a stony path" }
+
+bonus:
+  - titre: { fr: "[Making-of à ajouter]", en: "[Making-of to be added]" }
+    emplacement: { fr: "Image du making-of", en: "Making-of image" }
+  - titre: { fr: "[Photos de tournage]", en: "[Behind-the-scenes photos]" }
+    emplacement: { fr: "Photo de tournage", en: "Behind-the-scenes photo" }
+
+fiche:
+  - libelle: { fr: "Réalisation", en: "Directed by" }
+    valeur: { fr: "[à compléter]", en: "[to be completed]" }
+  - libelle: { fr: "Image et son", en: "Camera and sound" }
+    valeur: { fr: "[à compléter]", en: "[to be completed]" }
+  - libelle: { fr: "Distribution", en: "Cast" }
+    valeur: { fr: "[à compléter]", en: "[to be completed]" }
+
+aDecouvrir: [en-sursis, une-quete-de-justice, mon-reve, soleil-de-plomb]

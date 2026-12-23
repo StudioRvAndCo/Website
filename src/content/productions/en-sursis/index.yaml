@@ -1,0 +1,62 @@
+# En Sursis
+# Les champs sont décrits dans src/content.config.ts et dans le README.
+ordre: 2
+titre: "En Sursis"
+format: { fr: "Court-métrage", en: "Short film" }
+categorie: courts
+debut: "2022-06-12"
+minutes: 25
+resume:
+  fr: "Depuis des années, le capitaine Patrick Corbier traque seul l’insaisissable Vincent. L’appui d’un jeune lieutenant, Jules, lui offre enfin une chance de l’atteindre."
+  en: "For years, Captain Patrick Corbier has been hunting the elusive Vincent alone. With the help of a young lieutenant, Jules, he finally has a chance to catch him."
+
+couleurs:
+  halo: "206 150 22"
+  fond: ["#0c0e0a", "#151910", "#212114", "#2b2516"]
+  texte: "#f3f1e2"
+  accent: "#f2c24a"
+  secondaire: "#d0d2bd"
+
+affiche:
+  image: ./affiche.jpg
+hero:
+  image: ./hero.jpg
+  alt: { fr: "Jules et Patrick Corbier au bord de la route", en: "Jules and Patrick Corbier by the roadside" }
+logo: ./logo.png
+
+videos:
+  - id: film
+    youtube: "JVPWEmjVV7g"
+    type: film
+    titre: "En Sursis"
+    duree: 1485
+    publiee: "2022-06-12T09:00:12-07:00"
+    image: ./hero.jpg
+  - id: bande-annonce
+    youtube: "WAPDVCV-VBY"
+    type: bande-annonce
+    titre: { fr: "Bande-annonce", en: "Trailer" }
+    duree: 108
+    publiee: "2022-06-05T09:00:14-07:00"
+    image: ./affiche.jpg
+  - id: teaser
+    youtube: "mmXhvESXVKc"
+    type: teaser
+    titre: "Teaser"
+    duree: 24
+    publiee: "2022-03-20T12:00:13-07:00"
+    image: ./teaser.jpg
+
+bonus:
+  - titre: { fr: "[Photos de tournage]", en: "[Behind-the-scenes photos]" }
+    emplacement: { fr: "Photo de tournage", en: "Behind-the-scenes photo" }
+
+fiche:
+  - libelle: { fr: "Réalisation", en: "Directed by" }
+    valeur: { fr: "[à compléter]", en: "[to be completed]" }
+  - libelle: { fr: "Image et son", en: "Camera and sound" }
+    valeur: { fr: "[à compléter]", en: "[to be completed]" }
+  - libelle: { fr: "Distribution", en: "Cast" }
+    valeur: { fr: "[à compléter]", en: "[to be completed]" }
+
+aDecouvrir: [un-chemin, une-quete-de-justice, mon-reve, soleil-de-plomb]

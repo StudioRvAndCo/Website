@@ -1,0 +1,102 @@
+# Soleil de Plomb
+# Les champs sont décrits dans src/content.config.ts et dans le README.
+ordre: 1
+titre: { fr: "Soleil de Plomb", en: "Blazing Sun" }
+format: { fr: "Série", en: "Series" }
+categorie: series
+debut: "2025-05-02"
+fin: "2025-05-30"
+minutes: 49
+resume:
+  fr: "Dans le Sud-Ouest, à la frontière espagnole, la famille Casseres règne sur la pègre locale. La montée des Cassin, un clan rival, menace son autorité."
+  en: "In southwest France, near the Spanish border, the Casseres family rules the local underworld. The rise of the Cassins, a rival clan, threatens its authority."
+
+couleurs:
+  halo: "214 92 38"
+  fond: ["#110b08", "#1b110c", "#271711", "#2c1b13"]
+  texte: "#fbeee4"
+  accent: "#ff9a6b"
+  secondaire: "#dcc6b8"
+
+affiche:
+  image: ./affiche.jpg
+hero:
+  image: ./hero.jpg
+  alt: { fr: "Un homme en costume pointe une arme derrière un bar", en: "A man in a suit aims a gun behind a bar" }
+  position: "50% 20%"
+  positionMobile: "54% top"
+logo: ./logo.png
+
+videos:
+  - id: l-aurore-du-crime
+    youtube: "uyD6paOUmds"
+    type: episode
+    numero: 1
+    titre: "L’aurore du crime"
+    duree: 432
+    publiee: "2025-05-02T11:00:06-07:00"
+    image: ./episode-1.jpg
+  - id: le-verre-a-moitie-vide
+    youtube: "iX_S5hV6joI"
+    type: episode
+    numero: 2
+    titre: "Le verre à moitié vide"
+    duree: 638
+    publiee: "2025-05-09T11:00:06-07:00"
+    image: ./episode-2.jpg
+  - id: tourne-seul
+    youtube: "hpi4zuYvKg0"
+    type: episode
+    numero: 3
+    titre: "Tourne seul"
+    duree: 619
+    publiee: "2025-05-16T11:00:06-07:00"
+    image: ./episode-3.jpg
+  - id: bientot-fini
+    youtube: "2BFbP6qoTGE"
+    type: episode
+    numero: 4
+    titre: "Bientôt fini"
+    duree: 654
+    publiee: "2025-05-23T11:00:06-07:00"
+    image: ./episode-4.jpg
+  - id: repas-de-familles
+    youtube: "cfo8YvkEa8A"
+    type: episode
+    numero: 5
+    titre: "Repas de familles"
+    duree: 627
+    publiee: "2025-05-30T11:00:06-07:00"
+    image: ./episode-5.jpg
+  - id: bande-annonce
+    youtube: "sKknMLUcRCE"
+    type: bande-annonce
+    titre: { fr: "Bande-annonce", en: "Trailer" }
+    duree: 87
+    publiee: "2025-04-25T11:01:01-07:00"
+    image: ./bande-annonce.jpg
+
+bonus:
+  - titre: { fr: "Photos de tournage", en: "Behind-the-scenes photos" }
+    detail: { fr: "[nombre]", en: "[number]" }
+    image: ./clap.jpg
+  - titre: { fr: "[Making-of à ajouter]", en: "[Making-of to be added]" }
+    emplacement: { fr: "Image du making-of", en: "Making-of image" }
+
+fiche:
+  - libelle: { fr: "Réalisation", en: "Directed by" }
+    valeur: { fr: "[à compléter]", en: "[to be completed]" }
+  - libelle: { fr: "Scénario", en: "Written by" }
+    valeur: { fr: "[à compléter]", en: "[to be completed]" }
+  - libelle: { fr: "Image", en: "Cinematography" }
+    valeur: { fr: "[à compléter]", en: "[to be completed]" }
+  - libelle: { fr: "Musique", en: "Music" }
+    valeur: "DoTheFlo"
+    lien: https://linktr.ee/dotheflo
+  - libelle: { fr: "Costumes", en: "Costumes" }
+    valeur: "L’Artilier"
+    lien: https://youtube.com/@l_artilier
+  - libelle: { fr: "Distribution", en: "Cast" }
+    valeur: { fr: "[à compléter]", en: "[to be completed]" }
+
+aDecouvrir: [un-ete-entre-amis, en-sursis, un-chemin, une-quete-de-justice]

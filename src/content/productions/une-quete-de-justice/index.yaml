@@ -1,0 +1,63 @@
+# Star Wars : Une quête de justice
+# Les champs sont décrits dans src/content.config.ts et dans le README.
+ordre: 4
+titre: "Star Wars : Une quête de justice"
+format: { fr: "Fan film", en: "Fan film" }
+categorie: courts
+debut: "2020-02-15"
+minutes: 12
+resume:
+  fr: "Alors que la guerre oppose les Jedi aux Sith, chaque camp revendique sa propre justice. Certains choisissent de s’élever contre ce conflit sans fin."
+  en: "As war rages between the Jedi and the Sith, each side claims its own justice. Some choose to stand up against this endless conflict."
+
+couleurs:
+  halo: "38 104 226"
+  fond: ["#060609", "#0b0b11", "#0d0c13", "#0a090e"]
+  texte: "#eef2fb"
+  accent: "#8cc2ff"
+  secondaire: "#c1c9d9"
+
+affiche:
+  image: ./affiche.jpg
+  entiere: true
+hero:
+  image: ./hero.jpg
+  alt: { fr: "Duel au sabre laser dans une clairière", en: "Lightsaber duel in a clearing" }
+
+videos:
+  - id: film
+    youtube: "RAmWSDmg0so"
+    type: film
+    titre: "Star Wars : Une quête de justice"
+    duree: 743
+    publiee: "2020-02-15T11:00:11-08:00"
+    image: ./hero.jpg
+  - id: bande-annonce
+    youtube: "cv358WI8LJ4"
+    type: bande-annonce
+    titre: { fr: "Bande-annonce", en: "Trailer" }
+    duree: 162
+    publiee: "2020-02-08T11:00:07-08:00"
+    image: ./affiche.jpg
+
+images:
+  - image: ./face-a-face.jpg
+    alt: { fr: "Face-à-face tendu sous un arbre", en: "Tense face-off under a tree" }
+  - image: ./jedi.jpg
+    alt: { fr: "Un Jedi soutient son compagnon à terre", en: "A Jedi supports his fallen companion" }
+
+bonus:
+  - titre: { fr: "[Making-of à ajouter]", en: "[Making-of to be added]" }
+    emplacement: { fr: "Image du making-of", en: "Making-of image" }
+  - titre: { fr: "[Photos de tournage]", en: "[Behind-the-scenes photos]" }
+    emplacement: { fr: "Photo de tournage", en: "Behind-the-scenes photo" }
+
+fiche:
+  - libelle: { fr: "Réalisation", en: "Directed by" }
+    valeur: { fr: "[à compléter]", en: "[to be completed]" }
+  - libelle: { fr: "Effets spéciaux", en: "Special effects" }
+    valeur: { fr: "[à compléter]", en: "[to be completed]" }
+  - libelle: { fr: "Distribution", en: "Cast" }
+    valeur: { fr: "[à compléter]", en: "[to be completed]" }
+
+aDecouvrir: [en-sursis, un-chemin, mon-reve, soleil-de-plomb]
