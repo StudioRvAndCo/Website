@@ -10,7 +10,7 @@ const MOIS: Record<Langue, { longs: string[]; courts: string[] }> = {
 		courts: ["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."]
 	}
 }
-const DU: Record<Langue, string> = { fr: "du\u00a0", en: "" }
+const DU: Record<Langue, string> = { fr: "du\u00a0", en: "from\u00a0" }
 const A: Record<Langue, string> = { fr: "au", en: "to" }
 
 function decouper(jour: string) {
@@ -27,7 +27,7 @@ export function formaterDate(jour: string, langue: Langue, court = false): strin
 	return `${date}\u00a0${moisDe(jour, langue, court)} ${annee}`
 }
 
-/** du 2 au 30 mai 2025 ; du 23 nov. 2019 au 11 janv. 2020 ; en anglais, 2 to 30 May 2025 */
+/** du 2 au 30 mai 2025 ; du 23 nov. 2019 au 11 janv. 2020 ; en anglais, from 2 to 30 May 2025 */
 export function formaterPeriode(debut: string, fin: string | undefined, langue: Langue): string {
 	if (!fin || fin === debut) return formaterDate(debut, langue)
 	const [a, b] = [decouper(debut), decouper(fin)]

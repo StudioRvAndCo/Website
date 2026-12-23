@@ -37,7 +37,7 @@ describe("dates", () => {
 	})
 
 	it("traduit une période", () => {
-		expect(simple(formaterPeriode("2025-05-02", "2025-05-30", "en"))).toBe("2 to 30 May 2025")
+		expect(simple(formaterPeriode("2025-05-02", "2025-05-30", "en"))).toBe("from 2 to 30 May 2025")
 	})
 
 	it("réduit une période à ses années", () => {
