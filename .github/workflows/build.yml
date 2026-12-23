@@ -51,3 +51,6 @@ jobs:
 
             - name: Build website
               run: pnpm build
+
+            - name: Check built website
+              run: pnpm test:dist

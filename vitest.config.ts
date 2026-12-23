@@ -1,16 +1,16 @@
-// @ts-nocheck
-/// <reference types="vitest" />
 import { getViteConfig } from "astro/config"
-import { configDefaults } from "vitest/config"
 
 export default getViteConfig({
 	test: {
 		include: ["test/**/*.test.ts"],
-		exclude: [...configDefaults.exclude],
+		exclude: ["test/site/**"],
+		unstubGlobals: true,
+		restoreMocks: true,
 		coverage: {
 			reporter: ["text", "html", "json-summary", "json"],
-			include: ["src/**/*"],
-			exclude: ["src/**/index.astro", "src/assets/**", "src/**/*.d.ts"],
+			include: ["src/**/*.{ts,js,astro}"],
+			// Les pages et l'assemblage du site sont vérifiés sur le site généré : voir test/site
+			exclude: ["src/pages/**/*.astro", "src/content.config.ts", "src/scripts/site.ts", "src/**/*.d.ts"],
 			reportOnFailure: true,
 			thresholds: {
 				lines: 80,
